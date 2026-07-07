@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Wine Not | Premium Wine Store</title>
+    <title>Wine Not | Tienda de vinos premium</title>
 
     <meta
       name="description"
-      content="Discover premium wines from renowned wineries around the world."
+      content="Descubre una cuidada selección de vinos de las mejores bodegas para cada ocasión."
     />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,158 +19,244 @@
       rel="stylesheet"
     />
 
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+
     <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/layout.css" />
     <link rel="stylesheet" href="./css/components.css" />
     <link rel="stylesheet" href="./css/pages/home.css" />
-    <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
-/>
   </head>
 
   <body>
     <header class="site-header">
-      <nav class="navbar container" aria-label="Primary navigation">
+      <nav class="navbar container" aria-label="Navegación principal">
         <button
           class="icon-button"
           type="button"
-          aria-label="Open navigation menu"
+          aria-label="Abrir menú de navegación"
         >
-          <span class="material-symbols-outlined"> menu </span>
+          <span class="material-symbols-outlined">menu</span>
         </button>
 
-        <a href="index.html" class="logo"> Wine <span>Not</span> </a>
+        <a href="index.html" class="logo">Wine <span>Not</span></a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalog.html">Catálogo</a></li>
+          <li><a href="feedback.html">Opiniones</a></li>
+          <li><a href="api-docs.html">API</a></li>
+          <li><a href="admin.html">Administrador</a></li>
+        </ul>
 
         <button
           class="icon-button cart-button"
           type="button"
-          aria-label="Shopping cart"
+          aria-label="Carrito de compra"
         >
-          <span class="material-symbols-outlined"> shopping_bag </span>
-
+          <span class="material-symbols-outlined">shopping_bag</span>
         </button>
       </nav>
     </header>
 
     <main>
-
-    <section class="hero">
-
-        <div class="container">
-
+      <section class="hero">
+        <div class="hero-overlay">
+          <div class="container">
             <div class="hero-content">
+              <p class="hero-eyebrow">SELECCIÓN PREMIUM</p>
 
-                <p class="hero-eyebrow">
-                    Premium Wine Collection
-                </p>
+              <h1 class="hero-title">
+                Cada botella<br />
+                cuenta una historia
+              </h1>
 
-                <h1 class="hero-title">
-                    Discover Exceptional Wines
-                </h1>
+              <p class="hero-description">
+                Descubre una cuidada selección de vinos españoles e
+                internacionales elegidos por su calidad, origen y carácter.
+              </p>
 
-                <p class="hero-description">
-                    Curated collections from the world's finest vineyards,
-                    crafted for unforgettable moments.
-                </p>
-
-                <a
-                    href="catalog.html"
-                    class="btn btn-primary"
-                >
-                    Explore Collection
-                </a>
-
+              <a href="catalog.html" class="btn btn-primary">
+                Explorar catálogo
+              </a>
             </div>
-
-            <div class="hero-image">
-
-                <img
-                    src="./assets/images/hero/wine-bottle.png"
-                    alt="Premium bottle of red wine"
-                >
-
-            </div>
-
+          </div>
         </div>
+      </section>
 
-    </section>
+      <section class="categories">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">DESCUBRE</p>
 
-    <section class="categories">
-
-    <div class="container">
-
-        <div class="section-header">
-
-            <p class="section-eyebrow">
-                Explore
-            </p>
-
-            <h2 class="section-title">
-                Shop by Category
-            </h2>
+            <h2 class="section-title">Explora por categoría</h2>
 
             <p class="section-description">
-                Find the perfect bottle for every occasion.
+              Encuentra la botella perfecta para cada ocasión.
             </p>
+          </div>
 
+          <div class="category-grid">
+            <a href="catalog.html?category=tintos" class="category-card">
+              <img
+                src="./assets/images/categories/red-wine.jpg"
+                alt="Vinos tintos"
+              />
+
+              <div class="category-overlay">
+                <h3>Vinos tintos</h3>
+              </div>
+            </a>
+
+            <a href="catalog.html?category=blancos" class="category-card">
+              <img
+                src="./assets/images/categories/white-wine.jpg"
+                alt="Vinos blancos"
+              />
+
+              <div class="category-overlay">
+                <h3>Vinos blancos</h3>
+              </div>
+            </a>
+
+            <a href="catalog.html?category=rosados" class="category-card">
+              <img
+                src="./assets/images/categories/rose-wine.jpg"
+                alt="Vinos rosados"
+              />
+
+              <div class="category-overlay">
+                <h3>Vinos rosados</h3>
+              </div>
+            </a>
+
+            <a href="catalog.html?category=espumosos" class="category-card">
+              <img
+                src="./assets/images/categories/sparkling-wine.jpg"
+                alt="Vinos espumosos"
+              />
+
+              <div class="category-overlay">
+                <h3>Espumosos</h3>
+              </div>
+            </a>
+          </div>
         </div>
+      </section>
 
-        <div class="category-grid">
+      <section class="featured-products">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">NUESTRA DIFERENCIA</p>
 
-            <a href="catalog.html?category=red" class="category-card">
+            <h2 class="section-title">¿Por qué comprar en Wine Not?</h2>
 
-                <img
-                    src="./assets/images/categories/red-wine.jpg"
-                    alt="Red wine"
-                >
+            <p class="section-description">
+              Seleccionamos vinos españoles de calidad para que encuentres la
+              botella perfecta con total confianza.
+            </p>
+          </div>
 
-                <h3>Red Wines</h3>
-
-            </article>
-
-            <a href="catalog.html?category=red" class="category-card">
-
-                <img
-                    src="./assets/images/categories/white-wine.jpg"
-                    alt="White wine"
-                >
-
-                <h3>White Wines</h3>
-
-            </article>
-
-            <a href="catalog.html?category=red" class="category-card">
-
-                <img
-                    src="./assets/images/categories/rose-wine.jpg"
-                    alt="Rosé wine"
-                >
-
-                <h3>Rosé Wines</h3>
-
-            </article>
-
-            <a href="catalog.html?category=red" class="category-card">
-
-                <img
-                    src="./assets/images/categories/sparkling-wine.jpg"
-                    alt="Sparkling wine"
-                >
-
-                <h3>Sparkling</h3>
-
-            </article>
-
+          <div id="featured-products" class="products-grid"></div>
         </div>
+      </section>
 
+      <section class="why-us">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">NUESTRA PROMESA</p>
+
+            <h2 class="section-title">¿Por qué elegir Wine Not?</h2>
+
+            <p class="section-description">
+              Queremos que encontrar el vino perfecto sea una experiencia
+              sencilla y agradable.
+            </p>
+          </div>
+
+          <div class="benefits-grid">
+            <article class="benefit-item">
+              <span class="material-symbols-outlined"> wine_bar </span>
+
+              <h3>Selección de bodegas</h3>
+
+              <p>
+                Vinos cuidadosamente elegidos de las principales denominaciones
+                de origen españolas.
+              </p>
+            </article>
+
+            <article class="benefit-item">
+              <span class="material-symbols-outlined"> local_shipping </span>
+
+              <h3>Envío seguro</h3>
+
+              <p>
+                Cada botella se protege para conservar su calidad durante el
+                transporte.
+              </p>
+            </article>
+
+            <article class="benefit-item">
+              <span class="material-symbols-outlined"> verified </span>
+
+              <h3>Calidad garantizada</h3>
+
+              <p>
+                Productos seleccionados por su excelencia, autenticidad y
+                prestigio.
+              </p>
+            </article>
+
+            <article class="benefit-item">
+              <span class="material-symbols-outlined"> reviews </span>
+
+              <h3>Opiniones verificadas</h3>
+
+              <p>
+                Consulta las experiencias de otros clientes antes de elegir tu
+                próximo vino.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+  <div class="container footer-content">
+
+    <div class="footer-brand">
+      <a href="index.html" class="logo">Wine <span>Not</span></a>
+
+      <p>
+        Descubre una cuidada selección de vinos españoles e internacionales.
+      </p>
     </div>
 
-</section>
+    <div class="footer-links">
+      <h4>Navegación</h4>
 
-</main>
+      <a href="catalog.html">Catálogo</a>
+      <a href="feedback.html">Opiniones</a>
+      <a href="api-docs.html">API</a>
+    </div>
 
-    <footer></footer>
+    <div class="footer-contact">
+      <h4>Contacto</h4>
+
+      <p>Barcelona, España</p>
+      <p>info@winenot.com</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Wine Not. Todos los derechos reservados.
+  </div>
+</footer>
 
     <script type="module" src="./js/pages/home.js"></script>
   </body>

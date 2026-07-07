@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Catálogo | Wine Not</title>
+
+    <meta
+      name="description"
+      content="Explora el catálogo de Wine Not con vinos tintos, blancos, rosados y espumosos de las mejores bodegas."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages/catalog.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Navegación principal">
+        <button
+          class="icon-button"
+          type="button"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+
+        <a href="index.html" class="logo">Wine <span>Not</span></a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a class="active" href="catalog.html">Catálogo</a></li>
+          <li><a href="feedback.html">Opiniones</a></li>
+          <li><a href="api-docs.html">API</a></li>
+          <li><a href="admin.html">Administrador</a></li>
+        </ul>
+
+        <button
+          class="icon-button cart-button"
+          type="button"
+          aria-label="Carrito de compra"
+        >
+          <span class="material-symbols-outlined">shopping_bag</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="catalog-hero">
+        <div class="container">
+          <p class="section-eyebrow">CATÁLOGO</p>
+
+          <h1 class="catalog-title">Nuestra colección</h1>
+
+          <p class="catalog-description">
+            Descubre vinos cuidadosamente seleccionados de las mejores bodegas
+            españolas.
+          </p>
+        </div>
+      </section>
+
+      <section class="catalog-filters">
+        <div class="container">
+          <div class="filters-card">
+            <input
+              type="search"
+              class="filter-input"
+              placeholder="Buscar un vino..."
+            />
+
+            <select class="filter-select">
+              <option>Tipo</option>
+              <option>Tinto</option>
+              <option>Blanco</option>
+              <option>Rosado</option>
+              <option>Espumoso</option>
+            </select>
+
+            <select class="filter-select">
+              <option>Región</option>
+              <option>Rioja</option>
+              <option>Ribera del Duero</option>
+              <option>Rías Baixas</option>
+              <option>Cataluña</option>
+            </select>
+
+            <select class="filter-select">
+              <option>Ordenar</option>
+              <option>Más populares</option>
+              <option>Precio: menor a mayor</option>
+              <option>Precio: mayor a menor</option>
+              <option>Mejor valorados</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-toolbar">
+        <div class="container toolbar">
+          <p class="results-count">
+            Mostrando <strong>4</strong> vinos
+          </p>
+
+          <select class="sort-select">
+            <option>Más populares</option>
+            <option>Precio: menor a mayor</option>
+            <option>Precio: mayor a menor</option>
+            <option>Mejor valorados</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="catalog-products">
+        <div class="container">
+          <div id="catalog-products" class="products-grid"></div>
+        </div>
+      </section>
+
+      <section class="catalog-more">
+        <div class="container">
+          <button class="btn btn-secondary">
+            Ver más vinos
+          </button>
+        </div>
+      </section>
+
+      <section class="catalog-cta">
+        <div class="container">
+          <h2>¿Necesitas ayuda para elegir?</h2>
+
+          <p>
+            Nuestro equipo puede ayudarte a encontrar el vino perfecto para
+            cualquier ocasión.
+          </p>
+
+          <a href="contact.html" class="btn btn-primary">
+            Contactar
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Wine <span>Not</span></a>
+
+          <p>
+            Descubre una cuidada selección de vinos españoles e internacionales.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navegación</h4>
+
+          <a href="index.html">Inicio</a>
+          <a href="catalog.html">Catálogo</a>
+          <a href="feedback.html">Opiniones</a>
+          <a href="api-docs.html">API</a>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contacto</h4>
+
+          <p>Barcelona, España</p>
+          <p>info@winenot.com</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 Wine Not. Todos los derechos reservados.
+      </div>
+    </footer>
+
+    <script type="module" src="./js/pages/catalog.js"></script>
+  </body>
+</html>
