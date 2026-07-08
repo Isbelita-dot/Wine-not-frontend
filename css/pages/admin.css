@@ -1,0 +1,198 @@
+.admin-header {
+  padding: 5rem 0 3rem;
+  text-align: center;
+}
+
+.admin-header h1 {
+  margin: 1rem 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  color: var(--color-primary);
+}
+
+.admin-header p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+.admin-form-section {
+  margin-bottom: 5rem;
+}
+
+.admin-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  padding: 2.5rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .08);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: .9rem 1rem;
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  transition: .25s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(120, 30, 45, .15);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.admin-form .btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 1rem;
+}
+.admin-list {
+  margin-bottom: 5rem;
+}
+
+.admin-list h2 {
+  margin-bottom: 2rem;
+  font-family: var(--font-heading);
+  color: var(--color-primary);
+}
+
+#wine-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-card {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 25px rgba(0,0,0,.06);
+  transition: .25s ease;
+}
+
+.admin-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.10);
+}
+
+.admin-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+}
+
+.admin-info h3{
+    font-size:1.6rem;
+}
+
+.admin-info p{
+    font-size:1rem;
+}
+
+.admin-price{
+    margin-top:.5rem;
+    font-size:1.4rem;
+}
+
+.admin-actions {
+  display: flex;
+  gap: .75rem;
+}
+
+.admin-actions button {
+  padding: .75rem 1.2rem;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 600;
+  transition: .25s ease;
+}
+
+.edit-btn {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.edit-btn:hover {
+  opacity: .9;
+}
+
+.delete-btn {
+  background: #f7dede;
+  color: #b52d2d;
+}
+
+.delete-btn:hover {
+  background: #efc8c8;
+}
+
+@media (max-width: 900px) {
+
+  .admin-form {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .admin-form .btn {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .admin-card{
+    grid-template-columns:120px 1fr auto;
+}
+
+.admin-card img{
+    height:160px;
+}
+
+  .admin-actions {
+    justify-content: center;
+  }
+.admin-actions button{
+
+    min-width:95px;
+
+    padding:.9rem 1.4rem;
+
+    font-size:.95rem;
+}
+}

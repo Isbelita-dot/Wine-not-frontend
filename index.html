@@ -32,35 +32,24 @@
 
   <body>
     <header class="site-header">
-      <nav class="navbar container" aria-label="Navegación principal">
-        <button
-          class="icon-button"
-          type="button"
-          aria-label="Abrir menú de navegación"
-        >
-          <span class="material-symbols-outlined">menu</span>
-        </button>
-
-        <a href="index.html" class="logo">Wine <span>Not</span></a>
+      <nav class="navbar container">
+        <a href="index.html" class="logo"> Wine <span>Not</span> </a>
 
         <ul class="nav-links">
           <li><a href="index.html">Inicio</a></li>
           <li><a href="catalog.html">Catálogo</a></li>
           <li><a href="feedback.html">Opiniones</a></li>
           <li><a href="api-docs.html">API</a></li>
-          <li><a href="admin.html">Administrador</a></li>
         </ul>
+        <li>
+          <a href="cart.html" class="cart-link">
+            <span class="material-symbols-outlined"> shopping_bag </span>
 
-        <button
-          class="icon-button cart-button"
-          type="button"
-          aria-label="Carrito de compra"
-        >
-          <span class="material-symbols-outlined">shopping_bag</span>
-        </button>
+            <span id="cart-count"> 0 </span>
+          </a>
+        </li>
       </nav>
     </header>
-
     <main>
       <section class="hero">
         <div class="hero-overlay">
@@ -226,38 +215,36 @@
     </main>
 
     <footer class="site-footer">
-  <div class="container footer-content">
+      <div class="container footer-content">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">Wine <span>Not</span></a>
 
-    <div class="footer-brand">
-      <a href="index.html" class="logo">Wine <span>Not</span></a>
+          <p>
+            Descubre una cuidada selección de vinos españoles e internacionales.
+          </p>
+        </div>
 
-      <p>
-        Descubre una cuidada selección de vinos españoles e internacionales.
-      </p>
-    </div>
+        <div class="footer-links">
+          <h4>Navegación</h4>
 
-    <div class="footer-links">
-      <h4>Navegación</h4>
+          <a href="catalog.html">Catálogo</a>
+          <a href="feedback.html">Opiniones</a>
+          <a href="api-docs.html">API</a>
+        </div>
 
-      <a href="catalog.html">Catálogo</a>
-      <a href="feedback.html">Opiniones</a>
-      <a href="api-docs.html">API</a>
-    </div>
+        <div class="footer-contact">
+          <h4>Contacto</h4>
 
-    <div class="footer-contact">
-      <h4>Contacto</h4>
+          <p>Barcelona, España</p>
+          <p>info@winenot.com</p>
+        </div>
+      </div>
 
-      <p>Barcelona, España</p>
-      <p>info@winenot.com</p>
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    © 2026 Wine Not. Todos los derechos reservados.
-  </div>
-</footer>
-
+      <div class="footer-bottom">
+        © 2026 Wine Not. Todos los derechos reservados.
+      </div>
+    </footer>
+    <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/pages/home.js"></script>
   </body>
 </html>

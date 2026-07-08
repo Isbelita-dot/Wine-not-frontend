@@ -32,32 +32,22 @@
 
   <body>
     <header class="site-header">
-      <nav class="navbar container" aria-label="Navegación principal">
-        <button
-          class="icon-button"
-          type="button"
-          aria-label="Abrir menú de navegación"
-        >
-          <span class="material-symbols-outlined">menu</span>
-        </button>
-
-        <a href="index.html" class="logo">Wine <span>Not</span></a>
+      <nav class="navbar container">
+        <a href="index.html" class="logo"> Wine <span>Not</span> </a>
 
         <ul class="nav-links">
           <li><a href="index.html">Inicio</a></li>
-          <li><a class="active" href="catalog.html">Catálogo</a></li>
+          <li><a href="catalog.html">Catálogo</a></li>
           <li><a href="feedback.html">Opiniones</a></li>
           <li><a href="api-docs.html">API</a></li>
-          <li><a href="admin.html">Administrador</a></li>
         </ul>
+        <li>
+          <a href="cart.html" class="cart-link">
+            <span class="material-symbols-outlined"> shopping_bag </span>
 
-        <button
-          class="icon-button cart-button"
-          type="button"
-          aria-label="Carrito de compra"
-        >
-          <span class="material-symbols-outlined">shopping_bag</span>
-        </button>
+            <span id="cart-count"> 0 </span>
+          </a>
+        </li>
       </nav>
     </header>
 
@@ -79,33 +69,26 @@
         <div class="container">
           <div class="filters-card">
             <input
+              id="search-input"
               type="search"
               class="filter-input"
               placeholder="Buscar un vino..."
             />
 
-            <select class="filter-select">
-              <option>Tipo</option>
-              <option>Tinto</option>
-              <option>Blanco</option>
-              <option>Rosado</option>
-              <option>Espumoso</option>
+            <select id="type-filter" class="filter-select">
+              <option value="">Tipo</option>
+              <option value="Tinto">Tinto</option>
+              <option value="Blanco">Blanco</option>
+              <option value="Rosado">Rosado</option>
+              <option value="Espumoso">Espumoso</option>
             </select>
 
-            <select class="filter-select">
-              <option>Región</option>
-              <option>Rioja</option>
-              <option>Ribera del Duero</option>
-              <option>Rías Baixas</option>
-              <option>Cataluña</option>
-            </select>
-
-            <select class="filter-select">
-              <option>Ordenar</option>
-              <option>Más populares</option>
-              <option>Precio: menor a mayor</option>
-              <option>Precio: mayor a menor</option>
-              <option>Mejor valorados</option>
+            <select id="region-filter" class="filter-select">
+              <option value="">Región</option>
+              <option value="Rioja">Rioja</option>
+              <option value="Ribera del Duero">Ribera del Duero</option>
+              <option value="Rías Baixas">Rías Baixas</option>
+              <option value="Cataluña">Cataluña</option>
             </select>
           </div>
         </div>
@@ -113,15 +96,13 @@
 
       <section class="catalog-toolbar">
         <div class="container toolbar">
-          <p class="results-count">
-            Mostrando <strong>4</strong> vinos
-          </p>
+          <p id="results-count" class="results-count">Mostrando 4 vinos</p>
 
-          <select class="sort-select">
-            <option>Más populares</option>
-            <option>Precio: menor a mayor</option>
-            <option>Precio: mayor a menor</option>
-            <option>Mejor valorados</option>
+          <select id="sort-filter" class="sort-select">
+            <option value="popular">Más populares</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+            <option value="rating">Mejor valorados</option>
           </select>
         </div>
       </section>
@@ -134,9 +115,7 @@
 
       <section class="catalog-more">
         <div class="container">
-          <button class="btn btn-secondary">
-            Ver más vinos
-          </button>
+          <button class="btn btn-secondary">Ver más vinos</button>
         </div>
       </section>
 
@@ -149,9 +128,7 @@
             cualquier ocasión.
           </p>
 
-          <a href="contact.html" class="btn btn-primary">
-            Contactar
-          </a>
+          <a href="contact.html" class="btn btn-primary"> Contactar </a>
         </div>
       </section>
     </main>
@@ -187,7 +164,7 @@
         © 2026 Wine Not. Todos los derechos reservados.
       </div>
     </footer>
-
+    <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/pages/catalog.js"></script>
   </body>
 </html>

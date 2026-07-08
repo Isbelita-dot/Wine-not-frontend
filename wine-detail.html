@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Wine Not | Detalle del vino</title>
+
+    <meta
+      name="description"
+      content="Descubre toda la información sobre nuestros vinos seleccionados."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages/wine-detail.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="navbar container">
+        <a href="index.html" class="logo"> Wine <span>Not</span> </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalog.html">Catálogo</a></li>
+          <li><a href="feedback.html">Opiniones</a></li>
+          <li><a href="api-docs.html">API</a></li>
+        </ul>
+        <li>
+          <a href="cart.html" class="cart-link">
+            <span class="material-symbols-outlined"> shopping_bag </span>
+
+            <span id="cart-count"> 0 </span>
+          </a>
+        </li>
+      </nav>
+    </header>
+
+    <main class="container">
+      <a href="catalog.html" class="back-link"> ← Volver al catálogo </a>
+
+      <section id="wine-detail"></section>
+
+      <section class="related-products">
+        <h2>También te puede interesar</h2>
+
+        <div id="related-products" class="products-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-bottom">
+        © 2026 Wine Not. Todos los derechos reservados.
+      </div>
+    </footer>
+    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/pages/wine-detail.js"></script>
+  </body>
+</html>
