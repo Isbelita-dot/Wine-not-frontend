@@ -31,7 +31,7 @@
   </head>
 
   <body>
-      <header class="site-header">
+    <header class="site-header">
       <nav class="navbar container">
         <a href="index.html" class="logo"> Wine <span>Not</span> </a>
 
@@ -83,7 +83,9 @@
             <span id="cart-total">0,00 €</span>
           </div>
 
-          <button class="btn btn-primary checkout-btn">Finalizar compra</button>
+          <button id="checkout-btn" class="btn btn-primary checkout-btn">
+            Finalizar compra
+          </button>
         </aside>
       </div>
 
@@ -98,13 +100,30 @@
         <a href="catalog.html" class="btn btn-primary"> Explorar catálogo </a>
       </section>
     </main>
+    <div id="checkout-modal" class="modal">
+      <div class="modal-content">
+        <h2>Confirmar compra</h2>
+
+        <p>¿Deseas finalizar tu compra?</p>
+
+        <p class="modal-total">Total: <strong id="modal-total"></strong></p>
+
+        <div class="modal-actions">
+          <button id="cancel-checkout" class="btn">Cancelar</button>
+
+          <button id="confirm-checkout" class="btn btn-primary">
+            Confirmar compra
+          </button>
+        </div>
+      </div>
+    </div>
 
     <footer class="site-footer">
       <div class="footer-bottom">
         © 2026 Wine Not. Todos los derechos reservados.
       </div>
     </footer>
-<script type="module" src="./js/main.js"></script>
-<script type="module" src="./js/pages/cart.js"></script>
+    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/pages/cart.js"></script>
   </body>
 </html>

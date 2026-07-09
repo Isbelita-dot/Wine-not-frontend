@@ -2,6 +2,7 @@ import { addToCart } from "../utils/cart.js";
 import wines from "../data/wines.js";
 import { createWineCard } from "../components/wineCard.js";
 import { updateCartCounter } from "../utils/cartCounter.js";
+import { showToast } from "../utils/toast.js";
 
 const detailContainer = document.querySelector("#wine-detail");
 const relatedContainer = document.querySelector("#related-products");
@@ -125,6 +126,6 @@ if (!wine) {
     addToCart(wine, quantity);
     updateCartCounter();
 
-    alert(`Se añadieron ${quantity} unidad(es) al carrito.`);
+    showToast(`Se añadieron ${quantity} unidad(es) al carrito.`);
   });
 }

@@ -1,13 +1,19 @@
 import { getCart, saveCart } from "../utils/cart.js";
 import wines from "../data/wines.js";
 import { updateCartCounter } from "../utils/cartCounter.js";
-
+import { showToast } from "../utils/toast.js";
 
 const cartItemsContainer = document.querySelector("#cart-items");
 const cartTotal = document.querySelector("#cart-total");
 const subtotalPrice = document.querySelector("#subtotal-price");
 const emptyCart = document.querySelector("#empty-cart");
 const cartLayout = document.querySelector(".cart-layout");
+
+const checkoutButton = document.querySelector("#checkout-btn");
+const checkoutModal = document.querySelector("#checkout-modal");
+const modalTotal = document.querySelector("#modal-total");
+const cancelCheckout = document.querySelector("#cancel-checkout");
+const confirmCheckout = document.querySelector("#confirm-checkout");
 
 function formatPrice(price) {
   return `${price.toFixed(2).replace(".", ",")} €`;
@@ -141,10 +147,37 @@ function renderCart() {
       saveCart(updatedCart);
       updateCartCounter();
 
+      showToast("Producto eliminado del carrito.");
+
       renderCart();
     });
   });
+
+  if (checkoutButton) {
+    checkoutButton.onclick = () => {
+      modalTotal.textContent = formatPrice(total);
+      checkoutModal.classList.add("show");
+    };
+  }
 }
+
+cancelCheckout.addEventListener("click", () => {
+  checkoutModal.classList.remove("show");
+});
+
+confirmCheckout.addEventListener("click", () => {
+  saveCart([]);
+
+  updateCartCounter();
+
+  checkoutModal.classList.remove("show");
+
+  showToast("¡Gracias por tu compra!");
+
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, 1800);
+});
 
 renderCart();
 updateCartCounter();
