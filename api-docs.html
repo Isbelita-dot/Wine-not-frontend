@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Wine Not | API REST</title>
+
+    <meta
+      name="description"
+      content="Documentación de la API REST de Wine Not desarrollada con FastAPI."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages/api-docs.css" />
+  </head>
+
+  <body>
+
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Navegación principal">
+
+        <a href="index.html" class="logo">
+          Wine <span>Not</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalog.html">Catálogo</a></li>
+          <li><a href="feedback.html">Opiniones</a></li>
+          <li><a href="api-docs.html" class="active" aria-current="page">API</a></li>
+        </ul>
+
+        <a href="cart.html" class="cart-link" aria-label="Carrito de compras">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+          <span id="cart-count">0</span>
+        </a>
+
+      </nav>
+    </header>
+
+    <main>
+
+      <section class="api-hero">
+
+        <div class="api-hero-overlay">
+
+          <div class="container">
+
+            <p class="section-eyebrow">
+              DOCUMENTACIÓN
+            </p>
+
+            <h1 class="section-title">
+              API REST de Wine Not
+            </h1>
+
+            <p class="section-description">
+              Nuestra API permite gestionar vinos, categorías y opiniones
+              mediante FastAPI utilizando respuestas en formato JSON.
+            </p>
+
+            <a
+              href="http://127.0.0.1:8000/docs"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Abrir Swagger UI
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="api-overview">
+
+        <div class="container">
+
+          <div class="section-header">
+
+            <p class="section-eyebrow">
+              INFORMACIÓN GENERAL
+            </p>
+
+            <h2 class="section-title">
+              Resumen de la API
+            </h2>
+
+          </div>
+
+          <ul class="overview-grid">
+
+            <li class="overview-card">
+              <span class="material-symbols-outlined" aria-hidden="true">language</span>
+              <dl>
+                <dt>Base URL</dt>
+                <dd>http://127.0.0.1:8000</dd>
+              </dl>
+            </li>
+
+            <li class="overview-card">
+              <span class="material-symbols-outlined" aria-hidden="true">code</span>
+              <dl>
+                <dt>Framework</dt>
+                <dd>FastAPI</dd>
+              </dl>
+            </li>
+
+            <li class="overview-card">
+              <span class="material-symbols-outlined" aria-hidden="true">database</span>
+              <dl>
+                <dt>Base de datos</dt>
+                <dd>SQLite</dd>
+              </dl>
+            </li>
+
+            <li class="overview-card">
+              <span class="material-symbols-outlined" aria-hidden="true">data_object</span>
+              <dl>
+                <dt>Formato</dt>
+                <dd>JSON</dd>
+              </dl>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </section>
+
+      <section class="api-tech">
+
+        <div class="container">
+
+          <div class="section-header">
+
+            <p class="section-eyebrow">
+              TECNOLOGÍAS
+            </p>
+
+            <h2 class="section-title">
+              Stack del proyecto
+            </h2>
+
+          </div>
+
+          <ul class="tech-grid">
+            <li>FastAPI</li>
+            <li>SQLAlchemy</li>
+            <li>Pydantic</li>
+            <li>SQLite</li>
+            <li>Axios</li>
+            <li>JavaScript</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+          </ul>
+
+        </div>
+
+      </section>
+
+      <section class="api-endpoints">
+
+        <div class="container">
+
+          <div class="section-header">
+
+            <p class="section-eyebrow">
+              ENDPOINTS
+            </p>
+
+            <h2 class="section-title">
+              Recursos disponibles
+            </h2>
+
+          </div>
+
+          <ul class="endpoint-grid">
+
+            <li class="endpoint-card">
+              <span class="method get">GET</span>
+              <h3>/wines</h3>
+              <p>Obtiene todos los vinos.</p>
+              <small>Parámetros: ninguno</small>
+            </li>
+
+            <li class="endpoint-card">
+              <span class="method get">GET</span>
+              <h3>/wines/{id}</h3>
+              <p>Obtiene un vino por su ID.</p>
+              <small>Parámetro: id (integer)</small>
+            </li>
+
+            <li class="endpoint-card">
+              <span class="method post">POST</span>
+              <h3>/wines</h3>
+              <p>Crea un nuevo vino.</p>
+            </li>
+
+            <li class="endpoint-card">
+              <span class="method put">PUT</span>
+              <h3>/wines/{id}</h3>
+              <p>Actualiza un vino.</p>
+            </li>
+
+            <li class="endpoint-card">
+              <span class="method delete">DELETE</span>
+              <h3>/wines/{id}</h3>
+              <p>Elimina un vino.</p>
+            </li>
+
+            <li class="endpoint-card">
+              <span class="method get">GET</span>
+              <h3>/categories</h3>
+              <p>Obtiene todas las categorías.</p>
+            </li>
+
+            <li class="endpoint-card">
+              <span class="method get">GET</span>
+              <h3>/feedback</h3>
+              <p>Obtiene todas las opiniones.</p>
+            </li>
+
+            <li class="endpoint-card">
+              <span class="method post">POST</span>
+              <h3>/feedback</h3>
+              <p>Crea una nueva opinión.</p>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </section>
+
+      <section class="api-example">
+
+        <div class="container">
+
+          <div class="section-header">
+
+            <p class="section-eyebrow">
+              EJEMPLO
+            </p>
+
+            <h2 class="section-title">
+              Petición y respuesta
+            </h2>
+
+          </div>
+
+          <div class="code-grid">
+
+            <figure class="code-card">
+
+              <figcaption>Request</figcaption>
+
+              <pre><code>POST /wines
+
+{
+  "name":"Rioja Reserva",
+  "winery":"Marqués de Cáceres",
+  "price":24.95,
+  "stock":20
+}</code></pre>
+
+            </figure>
+
+            <figure class="code-card">
+
+              <figcaption>Response</figcaption>
+
+              <pre><code>{
+  "id":16,
+  "name":"Rioja Reserva",
+  "winery":"Marqués de Cáceres",
+  "price":24.95,
+  "stock":20
+}</code></pre>
+
+            </figure>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="api-cta">
+
+        <div class="api-cta-overlay">
+
+          <div class="container">
+
+            <h2>
+              Explora la documentación completa
+            </h2>
+
+            <p>
+              Swagger UI permite probar todos los endpoints de forma interactiva.
+            </p>
+
+            <a
+              href="http://127.0.0.1:8000/docs"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Abrir Swagger UI
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+      <div class="container footer-content">
+
+        <div class="footer-brand">
+
+          <a href="index.html" class="logo">
+            Wine <span>Not</span>
+          </a>
+
+          <p>
+            Descubre una cuidada selección de vinos españoles e internacionales.
+          </p>
+
+        </div>
+
+        <nav class="footer-links" aria-label="Enlaces de navegación del pie de página">
+
+          <h4>Navegación</h4>
+
+          <a href="catalog.html">Catálogo</a>
+          <a href="feedback.html">Opiniones</a>
+          <a href="api-docs.html">API</a>
+
+        </nav>
+
+        <address class="footer-contact">
+
+          <h4>Contacto</h4>
+
+          <p>Barcelona, España</p>
+          <p><a href="mailto:info@winenot.com">info@winenot.com</a></p>
+
+        </address>
+
+      </div>
+
+      <div class="footer-bottom">
+        <small>© 2026 Wine Not. Todos los derechos reservados.</small>
+      </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script type="module" src="./js/main.js"></script>
+
+  </body>
+</html>

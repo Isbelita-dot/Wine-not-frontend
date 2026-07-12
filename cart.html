@@ -33,7 +33,9 @@
   <body>
     <header class="site-header">
       <nav class="navbar container">
-        <a href="index.html" class="logo"> Wine <span>Not</span> </a>
+        <a href="index.html" class="logo">
+          Wine <span>Not</span>
+        </a>
 
         <ul class="nav-links">
           <li><a href="index.html">Inicio</a></li>
@@ -41,11 +43,14 @@
           <li><a href="feedback.html">Opiniones</a></li>
           <li><a href="api-docs.html">API</a></li>
         </ul>
+
         <li>
           <a href="cart.html" class="cart-link">
-            <span class="material-symbols-outlined"> shopping_bag </span>
+            <span class="material-symbols-outlined">
+              shopping_bag
+            </span>
 
-            <span id="cart-count"> 0 </span>
+            <span id="cart-count">0</span>
           </a>
         </li>
       </nav>
@@ -55,9 +60,13 @@
       <section class="cart-header">
         <h1>Mi carrito</h1>
 
-        <p>Revisa los vinos seleccionados antes de finalizar tu compra.</p>
+        <p>
+          Revisa los vinos seleccionados antes de finalizar tu compra.
+        </p>
 
-        <a href="catalog.html" class="btn btn-secondary"> Seguir comprando </a>
+        <a href="catalog.html" class="btn btn-secondary">
+          Seguir comprando
+        </a>
       </section>
 
       <div class="cart-layout">
@@ -83,13 +92,20 @@
             <span id="cart-total">0,00 €</span>
           </div>
 
-          <button id="checkout-btn" class="btn btn-primary checkout-btn">
+          <button
+            id="checkout-btn"
+            class="btn btn-primary checkout-btn"
+          >
             Finalizar compra
           </button>
         </aside>
       </div>
 
-      <section id="empty-cart" class="empty-cart" style="display: none">
+      <section
+        id="empty-cart"
+        class="empty-cart"
+        style="display: none"
+      >
         <h2>Tu carrito está vacío</h2>
 
         <p>
@@ -97,21 +113,31 @@
           favorita.
         </p>
 
-        <a href="catalog.html" class="btn btn-primary"> Explorar catálogo </a>
+        <a href="catalog.html" class="btn btn-primary">
+          Explorar catálogo
+        </a>
       </section>
     </main>
+
     <div id="checkout-modal" class="modal">
       <div class="modal-content">
         <h2>Confirmar compra</h2>
 
         <p>¿Deseas finalizar tu compra?</p>
 
-        <p class="modal-total">Total: <strong id="modal-total"></strong></p>
+        <p class="modal-total">
+          Total: <strong id="modal-total"></strong>
+        </p>
 
         <div class="modal-actions">
-          <button id="cancel-checkout" class="btn">Cancelar</button>
+          <button id="cancel-checkout" class="btn">
+            Cancelar
+          </button>
 
-          <button id="confirm-checkout" class="btn btn-primary">
+          <button
+            id="confirm-checkout"
+            class="btn btn-primary"
+          >
             Confirmar compra
           </button>
         </div>
@@ -123,7 +149,11 @@
         © 2026 Wine Not. Todos los derechos reservados.
       </div>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/pages/cart.js"></script>
+
   </body>
 </html>

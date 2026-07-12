@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Wine Not | Opiniones</title>
+
+    <meta
+      name="description"
+      content="Comparte tu experiencia y descubre las opiniones de otros amantes del vino."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages/feedback.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="navbar container">
+        <a href="index.html" class="logo">
+          Wine <span>Not</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalog.html">Catálogo</a></li>
+          <li><a href="feedback.html" class="active">Opiniones</a></li>
+          <li><a href="api-docs.html">API</a></li>
+        </ul>
+
+        <a href="cart.html" class="cart-link">
+          <span class="material-symbols-outlined">
+            shopping_bag
+          </span>
+
+          <span id="cart-count">0</span>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+
+      <section class="feedback-hero">
+        <div class="feedback-hero-overlay">
+          <div class="container">
+
+            <p class="section-eyebrow">
+              EXPERIENCIAS
+            </p>
+
+            <h1 class="section-title">
+              Comparte tu experiencia
+            </h1>
+
+            <p class="section-description">
+              Cada opinión ayuda a otros amantes del vino a descubrir su próxima botella favorita.
+            </p>
+
+            <a
+              href="#feedback-form"
+              class="btn btn-primary"
+            >
+              Escribir una opinión
+            </a>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="feedback-form-section">
+
+        <div class="container">
+
+          <div class="section-header">
+
+            <p class="section-eyebrow">
+              TU EXPERIENCIA
+            </p>
+
+            <h2 class="section-title">
+              Cuéntanos qué te pareció tu compra
+            </h2>
+
+            <p class="section-description">
+              Valoraciones reales de clientes que ayudan a otros a elegir el vino perfecto.
+            </p>
+
+          </div>
+
+          <div class="feedback-form-wrapper">
+
+            <article class="feedback-form-card">
+
+              <form id="feedback-form">
+
+                <div class="form-group">
+                  <label for="customer_name">Nombre</label>
+
+                  <input
+                    id="customer_name"
+                    name="customer_name"
+                    type="text"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Correo electrónico</label>
+
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="wine_id">Vino</label>
+
+                  <select
+                    id="wine_id"
+                    name="wine_id"
+                    required
+                  >
+                    <option value="">
+                      Selecciona un vino
+                    </option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="rating">
+                    Valoración
+                  </label>
+
+                  <select
+                    id="rating"
+                    name="rating"
+                    required
+                  >
+                    <option value="5">★★★★★</option>
+                    <option value="4">★★★★☆</option>
+                    <option value="3">★★★☆☆</option>
+                    <option value="2">★★☆☆☆</option>
+                    <option value="1">★☆☆☆☆</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="comment">
+                    Comentario
+                  </label>
+
+                  <textarea
+                    id="comment"
+                    name="comment"
+                    rows="6"
+                    required
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                >
+                  Enviar opinión
+                </button>
+
+              </form>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="reviews-section">
+
+        <div class="container">
+
+          <div class="section-header">
+
+            <p class="section-eyebrow">
+              TESTIMONIOS
+            </p>
+
+            <h2 class="section-title">
+              Lo que dicen nuestros clientes
+            </h2>
+
+            <p class="section-description">
+              Opiniones verificadas de personas que ya han confiado en Wine Not.
+            </p>
+
+          </div>
+
+          <div
+            id="feedback-container"
+            class="reviews-grid"
+          >
+
+            <p class="empty-feedback">
+              Todavía no hay opiniones.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <section class="feedback-cta">
+
+        <div class="feedback-cta-overlay">
+
+          <div class="container">
+
+            <h2>
+              Descubre tu próximo vino favorito
+            </h2>
+
+            <p>
+              Explora nuestra colección de vinos seleccionados para cualquier ocasión.
+            </p>
+
+            <a
+              href="catalog.html"
+              class="btn btn-primary"
+            >
+              Explorar catálogo
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+      <div class="container footer-content">
+
+        <div class="footer-brand">
+
+          <a href="index.html" class="logo">
+            Wine <span>Not</span>
+          </a>
+
+          <p>
+            Descubre una cuidada selección de vinos españoles e internacionales.
+          </p>
+
+        </div>
+
+        <div class="footer-links">
+
+          <h4>Navegación</h4>
+
+          <a href="catalog.html">Catálogo</a>
+          <a href="feedback.html">Opiniones</a>
+          <a href="api-docs.html">API</a>
+
+        </div>
+
+        <div class="footer-contact">
+
+          <h4>Contacto</h4>
+
+          <p>Barcelona, España</p>
+          <p>info@winenot.com</p>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        © 2026 Wine Not. Todos los derechos reservados.
+      </div>
+
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/pages/feedback.js"></script>
+
+  </body>
+</html>

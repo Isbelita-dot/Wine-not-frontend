@@ -1,5 +1,5 @@
 import { getCart, saveCart } from "../utils/cart.js";
-import wines from "../data/wines.js";
+import { getAllWines } from "../services/api.js";
 import { updateCartCounter } from "../utils/cartCounter.js";
 import { showToast } from "../utils/toast.js";
 
@@ -15,11 +15,21 @@ const modalTotal = document.querySelector("#modal-total");
 const cancelCheckout = document.querySelector("#cancel-checkout");
 const confirmCheckout = document.querySelector("#confirm-checkout");
 
+let wines = [];
+
 function formatPrice(price) {
   return `${price.toFixed(2).replace(".", ",")} €`;
 }
 
-function renderCart() {
+async function renderCart() {
+  cartItemsContainer.innerHTML = `
+    <div class="loading-spinner"></div>
+  `;
+
+  if (wines.length === 0) {
+    wines = await getAllWines();
+  }
+
   const cart = getCart();
 
   if (cart.length === 0) {
@@ -53,11 +63,11 @@ function renderCart() {
             <h2>${item.name}</h2>
 
             <p class="cart-winery">
-              ${wine.winery}
+              ${wine?.winery ?? ""}
             </p>
 
             <p class="cart-meta">
-              ${wine.type} · ${wine.region}
+              ${wine?.type ?? ""} · ${wine?.region ?? ""}
             </p>
 
             <p class="cart-price">
@@ -107,7 +117,7 @@ function renderCart() {
   cartTotal.textContent = formatPrice(total);
 
   document.querySelectorAll(".increase-btn").forEach((button) => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
       const id = Number(button.dataset.id);
 
       const product = cart.find((item) => item.id === id);
@@ -117,12 +127,12 @@ function renderCart() {
       saveCart(cart);
       updateCartCounter();
 
-      renderCart();
+      await renderCart();
     });
   });
 
   document.querySelectorAll(".decrease-btn").forEach((button) => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
       const id = Number(button.dataset.id);
 
       const product = cart.find((item) => item.id === id);
@@ -133,13 +143,13 @@ function renderCart() {
         saveCart(cart);
         updateCartCounter();
 
-        renderCart();
+        await renderCart();
       }
     });
   });
 
   document.querySelectorAll(".remove-btn").forEach((button) => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
       const id = Number(button.dataset.id);
 
       const updatedCart = cart.filter((item) => item.id !== id);
@@ -149,7 +159,7 @@ function renderCart() {
 
       showToast("Producto eliminado del carrito.");
 
-      renderCart();
+      await renderCart();
     });
   });
 

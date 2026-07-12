@@ -41,13 +41,11 @@
           <li><a href="feedback.html">Opiniones</a></li>
           <li><a href="api-docs.html">API</a></li>
         </ul>
-        <li>
-          <a href="cart.html" class="cart-link">
-            <span class="material-symbols-outlined"> shopping_bag </span>
 
-            <span id="cart-count"> 0 </span>
-          </a>
-        </li>
+        <a href="cart.html" class="cart-link">
+          <span class="material-symbols-outlined">shopping_bag</span>
+          <span id="cart-count">0</span>
+        </a>
       </nav>
     </header>
     <main>
@@ -149,6 +147,9 @@
           </div>
 
           <div id="featured-products" class="products-grid"></div>
+          <div class="featured-actions">
+            <a href="catalog.html" class="btn btn-primary"> Ver más vinos </a>
+          </div>
         </div>
       </section>
 
@@ -212,6 +213,56 @@
           </div>
         </div>
       </section>
+      <section class="testimonials">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-eyebrow">TESTIMONIOS</p>
+
+            <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+
+            <p class="section-description">
+              Descubre por qué Wine Not se ha convertido en la elección de
+              quienes buscan vinos excepcionales.
+            </p>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="testimonial">
+              <span class="quote">❞</span>
+
+              <p class="testimonial-text">
+                "Encontré vinos que normalmente sólo veía en tiendas
+                especializadas. La selección está muy cuidada y el envío fue
+                impecable."
+              </p>
+
+              <span class="testimonial-author"> — CARLOS MARTÍN, CLIENTE </span>
+            </article>
+
+            <article class="testimonial">
+              <span class="quote">❞</span>
+
+              <p class="testimonial-text">
+                "Cada botella transmite calidad. El proceso de compra fue
+                sencillo y el pedido llegó perfectamente protegido."
+              </p>
+
+              <span class="testimonial-author"> — LAURA GÓMEZ, CLIENTE </span>
+            </article>
+
+            <article class="testimonial">
+              <span class="quote">❞</span>
+
+              <p class="testimonial-text">
+                "Una experiencia elegante desde la web hasta la entrega. Sin
+                duda volveré a comprar para futuras celebraciones."
+              </p>
+
+              <span class="testimonial-author"> — DAVID ROMERO, CLIENTE </span>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -244,6 +295,9 @@
         © 2026 Wine Not. Todos los derechos reservados.
       </div>
     </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/pages/home.js"></script>
   </body>

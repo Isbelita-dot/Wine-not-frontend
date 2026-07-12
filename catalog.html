@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -33,47 +33,53 @@
   <body>
     <header class="site-header">
       <nav class="navbar container">
-        <a href="index.html" class="logo"> Wine <span>Not</span> </a>
+        <a href="index.html" class="logo">Wine <span>Not</span></a>
 
         <ul class="nav-links">
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="catalog.html">Catálogo</a></li>
+          <li><a href="catalog.html" class="active">Catálogo</a></li>
           <li><a href="feedback.html">Opiniones</a></li>
           <li><a href="api-docs.html">API</a></li>
         </ul>
-        <li>
-          <a href="cart.html" class="cart-link">
-            <span class="material-symbols-outlined"> shopping_bag </span>
 
-            <span id="cart-count"> 0 </span>
-          </a>
-        </li>
+        <a href="cart.html" class="cart-link">
+          <span class="material-symbols-outlined">shopping_bag</span>
+          <span id="cart-count">0</span>
+        </a>
       </nav>
     </header>
 
     <main>
       <section class="catalog-hero">
-        <div class="container">
-          <p class="section-eyebrow">CATÁLOGO</p>
+        <div class="catalog-hero-overlay">
+          <div class="container">
+            <p class="section-eyebrow">NUESTRA COLECCIÓN</p>
 
-          <h1 class="catalog-title">Nuestra colección</h1>
+            <h1 class="section-title">Encuentra el vino perfecto</h1>
 
-          <p class="catalog-description">
-            Descubre vinos cuidadosamente seleccionados de las mejores bodegas
-            españolas.
-          </p>
+            <p class="section-description">
+              Explora una cuidada selección de vinos españoles e internacionales
+              para cada ocasión.
+            </p>
+
+            <a href="#catalog-products" class="btn btn-primary">
+              Ver colección
+            </a>
+          </div>
         </div>
       </section>
-
       <section class="catalog-filters">
         <div class="container">
           <div class="filters-card">
-            <input
-              id="search-input"
-              type="search"
-              class="filter-input"
-              placeholder="Buscar un vino..."
-            />
+            <div class="search-wrapper">
+              <span class="material-symbols-outlined">search</span>
+              <input
+                type="text"
+                id="search-input"
+                class="filter-input"
+                placeholder="Buscar un vino..."
+              />
+            </div>
 
             <select id="type-filter" class="filter-select">
               <option value="">Tipo</option>
@@ -90,6 +96,16 @@
               <option value="Rías Baixas">Rías Baixas</option>
               <option value="Cataluña">Cataluña</option>
             </select>
+
+            <select id="sort-filter" class="filter-select">
+              <option value="popular">Más populares</option>
+
+              <option value="price-asc">Precio ↑</option>
+
+              <option value="price-desc">Precio ↓</option>
+
+              <option value="rating">Mejor valorados</option>
+            </select>
           </div>
         </div>
       </section>
@@ -97,38 +113,18 @@
       <section class="catalog-toolbar">
         <div class="container toolbar">
           <p id="results-count" class="results-count">Mostrando 4 vinos</p>
-
-          <select id="sort-filter" class="sort-select">
-            <option value="popular">Más populares</option>
-            <option value="price-asc">Precio: menor a mayor</option>
-            <option value="price-desc">Precio: mayor a menor</option>
-            <option value="rating">Mejor valorados</option>
-          </select>
         </div>
       </section>
-
       <section class="catalog-products">
         <div class="container">
           <div id="catalog-products" class="products-grid"></div>
         </div>
       </section>
-
       <section class="catalog-more">
         <div class="container">
-          <button class="btn btn-secondary">Ver más vinos</button>
-        </div>
-      </section>
-
-      <section class="catalog-cta">
-        <div class="container">
-          <h2>¿Necesitas ayuda para elegir?</h2>
-
-          <p>
-            Nuestro equipo puede ayudarte a encontrar el vino perfecto para
-            cualquier ocasión.
-          </p>
-
-          <a href="contact.html" class="btn btn-primary"> Contactar </a>
+          <button id="load-more-btn" class="btn btn-secondary" type="button">
+            Ver más vinos
+          </button>
         </div>
       </section>
     </main>
@@ -136,7 +132,7 @@
     <footer class="site-footer">
       <div class="container footer-content">
         <div class="footer-brand">
-          <a href="index.html" class="logo">Wine <span>Not</span></a>
+          <a href="index.html" class="logo"> Wine <span>Not</span> </a>
 
           <p>
             Descubre una cuidada selección de vinos españoles e internacionales.
@@ -164,7 +160,9 @@
         © 2026 Wine Not. Todos los derechos reservados.
       </div>
     </footer>
-    <script type="module" src="./js/main.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
     <script type="module" src="./js/pages/catalog.js"></script>
   </body>
 </html>

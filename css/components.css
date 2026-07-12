@@ -335,9 +335,6 @@
   font-weight: 700;
 
 }
-/* ===========================
-   Toast Notification
-=========================== */
 
 .toast {
 
@@ -371,9 +368,51 @@
 }
 
 .toast.show {
-
   opacity: 1;
-
   transform: translateY(0);
+}
+
+.loading-spinner {
+  width: 42px;
+  height: 42px;
+  margin: 4rem auto;
+  border: 4px solid #e7e2da;
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .nav-links {
+    gap: .75rem;
+  }
+
+  .nav-links a {
+    font-size: .9rem;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+    letter-spacing: .08rem;
+  }
 
 }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .cart-link {
+    flex-shrink: 0;
+    margin: 0;
+  }

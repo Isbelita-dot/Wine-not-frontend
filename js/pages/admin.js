@@ -1,4 +1,10 @@
-import wines from "../data/wines.js";
+import {
+  getAllWines,
+  createWine,
+  updateWine,
+  deleteWine,
+} from "../services/api.js";
+
 import { updateCartCounter } from "../utils/cartCounter.js";
 
 const wineList = document.querySelector("#wine-list");
@@ -11,8 +17,21 @@ const typeInput = document.querySelector("#type");
 const regionInput = document.querySelector("#region");
 const grapeInput = document.querySelector("#grape");
 const priceInput = document.querySelector("#price");
+const stockInput = document.querySelector("#stock");
+const countryInput = document.querySelector("#country");
+const yearInput = document.querySelector("#year");
+const ratingInput = document.querySelector("#rating");
+const badgeInput = document.querySelector("#badge");
+const categoryInput = document.querySelector("#category");
 const imageInput = document.querySelector("#image");
 const descriptionInput = document.querySelector("#description");
+
+let wines = [];
+
+async function loadWines() {
+  wines = await getAllWines();
+  renderWines();
+}
 
 function renderWines() {
   wineList.innerHTML = "";
@@ -68,11 +87,8 @@ function renderWines() {
 }
 
 function addEvents() {
-
   document.querySelectorAll(".edit-btn").forEach((button) => {
-
     button.addEventListener("click", () => {
-
       const wine = wines.find(
         (item) => item.id === Number(button.dataset.id)
       );
@@ -84,6 +100,12 @@ function addEvents() {
       regionInput.value = wine.region;
       grapeInput.value = wine.grape;
       priceInput.value = wine.price;
+      stockInput.value = wine.stock;
+      countryInput.value = wine.country;
+      yearInput.value = wine.year;
+      ratingInput.value = wine.rating;
+      badgeInput.value = wine.badge;
+      categoryInput.value = wine.category_id;
       imageInput.value = wine.image;
       descriptionInput.value = wine.description;
 
@@ -91,72 +113,47 @@ function addEvents() {
         top: 0,
         behavior: "smooth",
       });
-
     });
-
   });
 
   document.querySelectorAll(".delete-btn").forEach((button) => {
-
-    button.addEventListener("click", () => {
-
-      const index = wines.findIndex(
-        (wine) => wine.id === Number(button.dataset.id)
-      );
-
-      if (index !== -1) {
-
-        wines.splice(index, 1);
-
-        renderWines();
-
-      }
-
+    button.addEventListener("click", async () => {
+      await deleteWine(Number(button.dataset.id));
+      await loadWines();
     });
-
   });
-
 }
 
-form.addEventListener("submit", (event) => {
-
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const wine = {
-    id: idInput.value ? Number(idInput.value) : Date.now(),
     name: nameInput.value,
-    winery: wineryInput.value,
-    type: typeInput.value,
-    region: regionInput.value,
-    grape: grapeInput.value,
-    price: Number(priceInput.value),
-    image: imageInput.value,
     description: descriptionInput.value,
-    rating: 4.5,
-    badge: "Nuevo",
+    winery: wineryInput.value,
+    grape: grapeInput.value,
+    rating: Number(ratingInput.value),
+    badge: badgeInput.value,
+    price: Number(priceInput.value),
+    stock: Number(stockInput.value),
+    country: countryInput.value,
+    region: regionInput.value,
+    year: Number(yearInput.value),
+    image_url: imageInput.value,
+    category_id: Number(categoryInput.value),
   };
 
-  const existingWine = wines.find(
-    (item) => item.id === wine.id
-  );
-
-  if (existingWine) {
-
-    Object.assign(existingWine, wine);
-
+  if (idInput.value) {
+    await updateWine(Number(idInput.value), wine);
   } else {
-
-    wines.push(wine);
-
+    await createWine(wine);
   }
 
   form.reset();
-
   idInput.value = "";
 
-  renderWines();
-
+  await loadWines();
 });
 
-renderWines();
+loadWines();
 updateCartCounter();
