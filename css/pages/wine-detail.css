@@ -1,0 +1,117 @@
+.back-link {
+  display: inline-block;
+  margin: 2rem 0;
+  color: var(--color-primary);
+  font-family: var(--font-ui);
+  font-weight: var(--fw-medium);
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.wine-detail-grid {
+  display: grid;
+  gap: 4rem;
+  align-items: center;
+  margin-bottom: 5rem;
+}
+
+.wine-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fafafa;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+}
+
+.wine-image img {
+  width: 100%;
+  max-width: 320px;
+  height: 500px;
+  object-fit: contain;
+}
+
+.wine-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.wine-info h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  color: var(--color-primary);
+}
+
+.wine-winery {
+  font-size: 1.1rem;
+  color: var(--color-text-light);
+}
+
+.wine-rating {
+  font-size: 1.1rem;
+  color: var(--color-accent);
+}
+
+.wine-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.wine-features {
+  display: grid;
+  gap: .75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.wine-features li {
+  color: var(--color-text);
+}
+
+.wine-description {
+  line-height: 1.8;
+  color: var(--color-text-light);
+}
+
+.wine-info .btn {
+  width: fit-content;
+  margin-top: 1rem;
+}
+
+.related-products {
+  padding: 5rem 0;
+}
+
+.related-products h2 {
+  margin-bottom: 2rem;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-primary);
+}
+
+@media (min-width: 992px) {
+  .wine-detail-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 991px) {
+  .wine-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wine-image img {
+    max-height: 400px;
+  }
+
+  .wine-info .btn {
+    width: 100%;
+  }
+}

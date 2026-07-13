@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Carrito | Wine Not</title>
+
+    <meta
+      name="description"
+      content="Consulta los productos añadidos a tu carrito."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/pages/cart.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav class="navbar container">
+        <a href="index.html" class="logo">
+          Wine <span>Not</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="catalog.html">Catálogo</a></li>
+          <li><a href="feedback.html">Opiniones</a></li>
+          <li><a href="api-docs.html">API</a></li>
+        </ul>
+
+        <li>
+          <a href="cart.html" class="cart-link">
+            <span class="material-symbols-outlined">
+              shopping_bag
+            </span>
+
+            <span id="cart-count">0</span>
+          </a>
+        </li>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="cart-header">
+        <h1>Mi carrito</h1>
+
+        <p>
+          Revisa los vinos seleccionados antes de finalizar tu compra.
+        </p>
+
+        <a href="catalog.html" class="btn btn-secondary">
+          Seguir comprando
+        </a>
+      </section>
+
+      <div class="cart-layout">
+        <section id="cart-items"></section>
+
+        <aside class="cart-summary">
+          <h2>Resumen del pedido</h2>
+
+          <div class="summary-row">
+            <span>Productos</span>
+            <span id="subtotal-price">0,00 €</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Envío</span>
+            <span>Gratis</span>
+          </div>
+
+          <hr />
+
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <span id="cart-total">0,00 €</span>
+          </div>
+
+          <button
+            id="checkout-btn"
+            class="btn btn-primary checkout-btn"
+          >
+            Finalizar compra
+          </button>
+        </aside>
+      </div>
+
+      <section
+        id="empty-cart"
+        class="empty-cart"
+        style="display: none"
+      >
+        <h2>Tu carrito está vacío</h2>
+
+        <p>
+          Descubre nuestra selección de vinos y encuentra tu próxima botella
+          favorita.
+        </p>
+
+        <a href="catalog.html" class="btn btn-primary">
+          Explorar catálogo
+        </a>
+      </section>
+    </main>
+
+    <div id="checkout-modal" class="modal">
+      <div class="modal-content">
+        <h2>Confirmar compra</h2>
+
+        <p>¿Deseas finalizar tu compra?</p>
+
+        <p class="modal-total">
+          Total: <strong id="modal-total"></strong>
+        </p>
+
+        <div class="modal-actions">
+          <button id="cancel-checkout" class="btn">
+            Cancelar
+          </button>
+
+          <button
+            id="confirm-checkout"
+            class="btn btn-primary"
+          >
+            Confirmar compra
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-bottom">
+        © 2026 Wine Not. Todos los derechos reservados.
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/pages/cart.js"></script>
+
+  </body>
+</html>

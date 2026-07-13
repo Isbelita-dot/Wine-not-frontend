@@ -12,6 +12,6 @@ export function mapWine(wine) {
     image: wine.image_url,
     description: wine.description,
     stock: wine.stock,
-    year: wine.year,
+    year: wine.year
   };
 }
